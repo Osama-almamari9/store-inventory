@@ -14,5 +14,7 @@ services:
     image: grafana/grafana:13.4.0
     ports:
       - "3000:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
     depends_on:
       - prometheus
