@@ -1,9 +1,11 @@
 import json
 import logging
 import time
-from fastapi import FastAPI, HTTPException 
+from fastapi import FastAPI, HTTPException
+from prometheus_fastapi_instrumentator import Instrumentator
 
 app = FastAPI()
+Instrumentator().instrument(app).expose(app)
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger("store")
